@@ -24,13 +24,37 @@
 
 ## 安装
 
-作为 Claude Code 技能安装，把整个文件夹放进 skills 目录：
+### 方式一：npx（推荐）
+
+使用 [skills CLI](https://skills.sh/) 全局安装（落到 `~/.agents/skills/wechat-cover`，并自动链接到 Claude Code）：
 
 ```bash
-git clone <this-repo> ~/.claude/skills/wechat-cover
+npx skills add onyourway-cn/wechat-cover -g -y
+```
+
+或指定 skill 名安装：
+
+```bash
+npx skills add onyourway-cn/wechat-cover --skill wechat-cover -g -y
+```
+
+安装前可以先列出仓库里识别到的技能：
+
+```bash
+npx skills add onyourway-cn/wechat-cover --list
+```
+
+### 方式二：手动安装
+
+把仓库放进 Claude Code 的 skills 目录：
+
+```bash
+git clone https://github.com/onyourway-cn/wechat-cover.git ~/.claude/skills/wechat-cover
 ```
 
 或在 Claude Code 会话里让 agent 把本目录拷到 `~/.claude/skills/wechat-cover/`。新会话会出现 `wechat-cover` 技能。
+
+安装后首次渲染前确认依赖：Node.js 18+、本机 Chrome，以及 Playwright（`playwright` 或 `playwright-core`，在 `scripts/` 下执行 `npm install` 可补装 `playwright-core`）。
 
 ## 使用
 
