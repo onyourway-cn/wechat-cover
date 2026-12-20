@@ -1,5 +1,12 @@
 ---
 name: wechat-cover
+slug: wechat-cover
+version: 1.0.0
+displayName: 微信公众号封面（48 种风格）
+summary: 生成微信公众号封面图（2.35:1 + 1:1），内置 48 种可预览、可挑选的视觉风格，用 HTML/CSS + 本机 Chrome 精确排版渲染。
+tags: [wechat, cover, 公众号, 封面, design, html-to-image]
+license: MIT
+homepage: https://github.com/onyourway-cn/wechat-cover
 description: 生成微信公众号封面图（2.35:1 横版 1350×575 + 1:1 方版 900×900），内置 48 种可预览、可选择的视觉风格（数据看板、社论极简、科技代码、撞色潮流、手账生活、渐变玻璃、自然艺术、商务报告），用 HTML/CSS + 本机 Chrome 精确排版渲染成 PNG。只要用户提到微信公众号封面、公众号头图、封面图、2.35:1 封面、1:1 方形封面、文章封面风格、挑封面风格、给公众号文章配封面、换封面，或给了一篇公众号文章要出封面，就应使用本技能，即使用户没有明说“48 种风格”或“技能”。用户要求把封面替换进公众号草稿箱时也用本技能。
 ---
 
