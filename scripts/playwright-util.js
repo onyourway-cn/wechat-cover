@@ -1,24 +1,10 @@
 // Finds Playwright + a local Chrome/Chromium and screenshots an HTML string to PNG.
 const fs = require('fs');
-const os = require('os');
-const path = require('path');
-const { execSync } = require('child_process');
 
 function loadPlaywright() {
   const tries = [];
   if (process.env.PLAYWRIGHT_MODULE) tries.push(process.env.PLAYWRIGHT_MODULE);
   tries.push('playwright', 'playwright-core');
-  try {
-    const npxDir = path.join(os.homedir(), '.npm', '_npx');
-    for (const d of fs.readdirSync(npxDir)) {
-      tries.push(path.join(npxDir, d, 'node_modules', 'playwright'));
-      tries.push(path.join(npxDir, d, 'node_modules', 'playwright-core'));
-    }
-  } catch (_) {}
-  try {
-    const root = execSync('npm root -g', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-    tries.push(path.join(root, 'playwright'), path.join(root, 'playwright-core'));
-  } catch (_) {}
   for (const t of tries) {
     try {
       const m = require(t);

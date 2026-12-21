@@ -26,7 +26,7 @@
 
 ### 方式一：npx（推荐）
 
-使用 [skills CLI](https://skills.sh/) 全局安装（落到 `~/.agents/skills/wechat-cover`，并自动链接到 Claude Code）：
+使用 skills CLI 全局安装（落到 `~/.agents/skills/wechat-cover`，并自动链接到 Claude Code）：
 
 ```bash
 npx skills add onyourway-cn/wechat-cover -g -y
@@ -83,7 +83,7 @@ node scripts/render.js --style 19 \
 
 - Node.js 18+
 - 本机 Chrome / Chromium / Edge
-- Playwright（`playwright` 或 `playwright-core`）。脚本会自动寻找 `~/.npm/_npx` 缓存、全局安装或项目内安装；都没有时在 `scripts/` 下执行 `npm install`。`playwright-core` 不下载浏览器，直接驱动本机 Chrome。
+- Playwright（`playwright` 或 `playwright-core`）。在 `scripts/` 下执行 `npm install` 安装 `playwright-core`，或用 `PLAYWRIGHT_MODULE` 指向已安装的模块。`playwright-core` 不下载浏览器，直接驱动本机 Chrome。
 
 ## 目录结构
 
@@ -101,12 +101,11 @@ wechat-cover/
 │   ├── playwright-util.js       # Playwright + Chrome 截图
 │   └── styles/                  # 8 个分类文件 × 6 种风格
 ├── references/
-│   ├── styles.md                # 48 种风格目录与选型建议
-│   └── wechat-draft-upload.md   # 公众号草稿箱封面接口备忘（可选）
+│   └── styles.md                # 48 种风格目录与选型建议
 ├── evals/evals.json             # 测试用例
 └── demo/                        # 示例画廊与预览图
 ```
 
 ## 来源
 
-封面风格与尺寸、渲染方式参考了本地社交媒体 bot 的历史操作记录（A–L 12 种初版风格扩展为 48 种），并整理了公众号草稿箱封面替换的接口备忘。
+封面风格与尺寸、渲染方式参考了历史封面设计记录（A–L 12 种初版风格扩展为 48 种）。本技能不读取凭证、不访问网络，只处理本地文本并用本机 Chrome 渲染。
