@@ -1,7 +1,7 @@
 ---
 name: wechat-cover
 slug: wechat-cover
-version: 1.0.0
+version: 1.0.1
 displayName: 微信公众号封面（48 种风格）
 summary: 生成微信公众号封面图（2.35:1 + 1:1），内置 48 种可预览、可挑选的视觉风格，用 HTML/CSS + 本机 Chrome 精确排版渲染。
 tags: [wechat, cover, 公众号, 封面, design, html-to-image]

@@ -1,15 +1,15 @@
 // Tiny CLI arg helpers shared by render.js and gallery.js.
 const CONTENT_FLAGS = {
-  '--title': 'title',
-  '--highlight': 'highlight',
-  '--subtitle': 'subtitle',
-  '--eyebrow': 'eyebrow',
-  '--meta': 'meta',
-  '--stat-label': 'statLabel',
-  '--stat-value': 'statValue',
-  '--note': 'note',
-  '--footer': 'footer',
-  '--bars': 'bars',
+  title: 'title',
+  highlight: 'highlight',
+  subtitle: 'subtitle',
+  eyebrow: 'eyebrow',
+  meta: 'meta',
+  'stat-label': 'statLabel',
+  'stat-value': 'statValue',
+  note: 'note',
+  footer: 'footer',
+  bars: 'bars',
 };
 
 const BOOLEAN_FLAGS = new Set(['help', 'list', 'no-demo']);

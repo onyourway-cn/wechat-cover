@@ -1,6 +1,6 @@
 {
   "name": "wechat-cover-scripts",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Render WeChat Official Account covers (2.35:1 + 1:1) in 48 styles with HTML/CSS and local Chrome.",
   "dependencies": {
