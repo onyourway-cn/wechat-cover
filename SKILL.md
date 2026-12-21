@@ -1,7 +1,7 @@
 ---
 name: wechat-cover
 slug: wechat-cover
-version: 1.0.2
+version: 1.0.3
 displayName: 微信公众号封面（48 种风格）
 summary: 生成微信公众号封面图（2.35:1 + 1:1），内置 48 种可预览、可挑选的视觉风格，用 HTML/CSS + 本机 Chrome 精确排版渲染。
 tags: [wechat, cover, 公众号, 封面, design, html-to-image]
@@ -44,9 +44,7 @@ description: 生成微信公众号封面图（2.35:1 横版 1350×575 + 1:1 方�
 
 - **用户没指定风格，也没看过风格列表**：先展示 48 种风格画廊。
   1. `node scripts/gallery.js --out <输出目录>`（不传文案时用示例文案；传 `--title` 等则用用户的文案渲染预览）。
-  2. 在 Orca 聊天里，把整个输出目录拷到当前 chat scratch（`$ORCA_CHAT_SCRATCH_DIR`），并用
-     `::orca-visual{file="gallery.html" title="48 种公众号封面风格"}`
-     展示；其他环境直接告诉用户 `gallery.html` 的路径或 `open` 它。
+  2. 把 `gallery.html` 展示给用户（在当前环境支持预览时打开它，或直接给出文件路径）。
   3. 请用户回复一个编号（如 `19`）或风格名（如 `黄黑撞色`）。想缩小范围时可只渲染部分分类：`--styles 1-12`、`--styles 19,25,31`。
 - **用户已指定编号或风格名**：跳过画廊，直接渲染。
 - **用户只说“按之前的风格 / 你看着办”**：默认用 `19 黄黑撞色`（转化和点击欲最强）。常见偏好：`01 浅色数据看板`、`19 黄黑撞色`、`25 手账贴纸`。
@@ -88,7 +86,7 @@ node scripts/render.js --style 19 \
 
 - 用 `Read` 看一眼两张 PNG，确认文字没有溢出/截断、标题换行自然。标题过长时精简文案或换更适配的风格。
 - 修改很简单：文字错了改参数重跑；想微调颜色/布局，改 `scripts/styles/` 里对应风格文件后重跑。不要用修图软件改字。
-- 告诉用户：选中的编号和风格名、两张图的路径与尺寸；在 Orca 聊天可用 `::orca-visual` 展示 `cover-<编号>-235.html` 预览；在 Slack 线程用 `orca bot reply --file ...` 附上 PNG。
+- 告诉用户：选中的编号和风格名、两张图的路径与尺寸，并附上 PNG 或 HTML 预览（如当前对话支持附件）。
 
 ## 依赖与排错
 
